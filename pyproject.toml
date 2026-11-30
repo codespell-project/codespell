@@ -1,4 +1,6 @@
-# https://setuptools.pypa.io/en/latest/userguide/pyproject_config.html
+[build-system]
+requires = ["flit_core>=3.11", "flit_scm"]
+build-backend = "flit_scm:buildapi"
 
 [project]
 name = "codespell"
@@ -17,14 +19,8 @@ classifiers = [
     "Operating System :: POSIX",
     "Operating System :: Unix",
     "Operating System :: MacOS",
-    "Programming Language :: Python",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: 3.13",
 ]
 dependencies = []
 dynamic = ["version"]
@@ -47,8 +43,7 @@ dev = [
     "pytest-dependency",
     "Pygments",
     "ruff",
-    "tomli",
-    "twine"
+    "tomli"
 ]
 types = [
     "chardet>=5.1.0",
@@ -65,38 +60,30 @@ codespell = "codespell_lib:_script_main"
 homepage = "https://github.com/codespell-project/codespell"
 repository = "https://github.com/codespell-project/codespell"
 
-[build-system]
-build-backend = "setuptools.build_meta"
-requires = ["setuptools>=77", "setuptools_scm[toml]>=6.2, != 8.0.0"]
+[tool.flit.module]
+name = "codespell_lib"
 
+[tool.flit.sdist]
+include = [
+    "tests/",
+    "Makefile",
+    ".pre-commit-config.yaml",
+    ".pre-commit-hooks.yaml",
+    "tools/gen_OX.sh",
+    "tox.ini",
+]
+
+# flit_scm uses setuptools_scm under the hood to write the version file at
+# build time, so that flit can stamp the version into the package metadata.
 [tool.setuptools_scm]
 write_to = "codespell_lib/_version.py"
-
-[tool.setuptools]
-include-package-data = false
-
-[tool.setuptools.packages.find]
-include = ["codespell_lib", "codespell_lib.*"]
-exclude = [
-    "dist",
-    "snap",
-    "tools",
-    "example",
-    "codespell_lib.tests*",
-]
-
-[tool.setuptools.package-data]
-codespell_lib = [
-    "data/dictionary*.txt",
-    "data/linux-kernel.exclude",
-    "py.typed",
-]
+scm.git.pre_parse = "fetch_on_shallow"
 
 # TODO: reintegrate codespell configuration after updating test cases
 #[tool.codespell]
 #builtin = ["clear","rare","informal","usage","code","names"]
 #ignore-words-list = ["uint"]
-#skip=[ "./.*","codespell_lib/data/*","codespell_lib/tests/*"]
+#skip=[ "./.*","codespell_lib/data/*","tests/*"]
 
 [tool.mypy]
 pretty = true
@@ -107,7 +94,7 @@ enable_error_code = ["ignore-without-code", "redundant-expr", "truthy-bool"]
 
 [tool.pytest.ini_options]
 minversion = "6"
-testpaths = ["codespell_lib/tests"]
+testpaths = ["tests"]
 log_cli_level = "INFO"
 xfail_strict = true
 addopts = ["--cov=codespell_lib", "-rs", "--strict-config", "--strict-markers", "--cov-report=", "--tb=short", "--junit-xml=junit-results.xml"]
@@ -157,12 +144,14 @@ ignore = [
     "E111",
     "E114",
     "E117",
+    "D203",
     "D206",
     "D300",
     "Q000",
     "Q001",
     "Q002",
     "Q003",
+    "Q004",
     "COM812",
     "COM819",
 ]
@@ -172,8 +161,8 @@ max-complexity = 46
 
 [tool.ruff.lint.per-file-ignores]
 "codespell_lib/_codespell.py" = ["A003"]
-"codespell_lib/tests/test_*" = ["S101"]
-"codespell_lib/tests/test_basic.py" = ["ANN401", "N802"]
+"tests/test_*" = ["S101"]
+"tests/test_basic.py" = ["ANN401", "N802"]
 
 [tool.ruff.lint.pylint]
 allow-magic-value-types = ["bytes", "int", "str",]
