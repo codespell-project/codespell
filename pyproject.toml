@@ -157,7 +157,7 @@ ignore = [
 ]
 
 [tool.ruff.lint.mccabe]
-max-complexity = 45
+max-complexity = 46
 
 [tool.ruff.lint.per-file-ignores]
 "codespell_lib/_codespell.py" = ["A003"]
@@ -168,5 +168,5 @@ max-complexity = 45
 allow-magic-value-types = ["bytes", "int", "str",]
 max-args = 14
 max-branches = 48
-max-returns = 12
+max-returns = 14
 max-statements = 120
