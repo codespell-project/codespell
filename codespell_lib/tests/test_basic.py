@@ -694,23 +694,30 @@ def test_unknown_encoding_chardet(
     assert cs.main("--hard-encoding-detection", fname) == 0
 
 
+@pytest.mark.parametrize("detected_encoding", ["ascii", None, "unknown-codec"])
+@pytest.mark.parametrize("quiet_level", [0, 1])
 def test_chardet_falls_back_when_detected_encoding_fails(
+    detected_encoding: Optional[str],
+    quiet_level: int,
     tmp_path: Path,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
     """If chardet picks an encoding that cannot decode the file, try utf-8."""
     fname = tmp_path / "tmp"
     fname.write_bytes("na\u00efve\nspeling\n".encode())
-    opener = FileOpener(False, 0, None)
+    opener = FileOpener(False, quiet_level, None)
     opener.use_chardet = True
 
-    opener.encdetector = mock.Mock(done=True, result={"encoding": "ascii"})
+    opener.encdetector = mock.Mock(done=True, result={"encoding": detected_encoding})
     lines, encoding = opener.open(str(fname))
     assert encoding == "utf-8"
     assert any("speling" in "".join(chunk) for _ignored, _lineno, chunk in lines)
     captured = capsys.readouterr()
-    assert "ascii" in captured.err
-    assert "WARNING" in captured.err
+    if quiet_level:
+        assert not captured.err
+    else:
+        assert str(detected_encoding) in captured.err
+        assert "WARNING" in captured.err
 
 
 def test_ignore(
