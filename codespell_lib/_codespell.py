@@ -285,16 +285,7 @@ class FileOpener:
 
     def open(self, filename: str) -> tuple[list[tuple[bool, int, list[str]]], str]:
         if self.use_chardet:
-            try:
-                return self.open_with_chardet(filename)
-            except (UnicodeDecodeError, LookupError):
-                encoding = getattr(self, "detected_encoding", None)
-                if not self.quiet_level & QuietLevels.ENCODING:
-                    print(
-                        f'WARNING: Cannot decode file using encoding "{encoding}": '
-                        f"{filename}",
-                        file=sys.stderr,
-                    )
+            return self.open_with_chardet(filename)
         return self.open_with_internal(filename)
 
     def open_with_chardet(
@@ -308,13 +299,24 @@ class FileOpener:
                     break
         self.encdetector.close()
         encoding = self.encdetector.result["encoding"]
-        self.detected_encoding = encoding
-        if not encoding:
-            raise LookupError(encoding)
-
-        with open(filename, encoding=encoding, newline="") as f:
-            lines = self.get_lines(f)
-            return lines, f.encoding
+        try:
+            with open(filename, encoding=encoding or "", newline="") as f:
+                return self.get_lines(f), f.encoding
+        except UnicodeDecodeError:
+            if not self.quiet_level & QuietLevels.ENCODING:
+                print(
+                    f'WARNING: Cannot decode file using encoding "{encoding}": '
+                    f"{filename}",
+                    file=sys.stderr,
+                )
+        except LookupError:
+            if not self.quiet_level & QuietLevels.ENCODING:
+                print(
+                    f"WARNING: Don't know how to handle encoding {encoding}: "
+                    f"{filename}",
+                    file=sys.stderr,
+                )
+        return self.open_with_internal(filename)
 
     def open_with_internal(
         self, filename: str
