@@ -3,6 +3,7 @@ import inspect
 import os
 import os.path as op
 import re
+import stat
 import subprocess
 import sys
 from collections.abc import Generator
@@ -136,6 +137,21 @@ def test_basic(
     code, _, stderr = result
     assert code == EX_USAGE  # bad type
     assert "Unknown builtin dictionary" in stderr
+    result = cs.main(fname, "--config", tmp_path / "does-not-exist", std=True)
+    assert isinstance(result, tuple)
+    code, _, stderr = result
+    assert code == EX_USAGE
+    assert "cannot find config file" in stderr
+    result = cs.main(fname, "--toml", tmp_path / "does-not-exist", std=True)
+    assert isinstance(result, tuple)
+    code, _, stderr = result
+    assert code == EX_USAGE
+    assert "cannot find toml file" in stderr
+    result = cs.main(fname, "--exclude-file", tmp_path / "does-not-exist", std=True)
+    assert isinstance(result, tuple)
+    code, _, stderr = result
+    assert code == EX_USAGE
+    assert "cannot find exclude-file" in stderr
     result = cs.main(fname, "-D", tmp_path / "foo", std=True)
     assert isinstance(result, tuple)
     code, _, stderr = result
@@ -176,6 +192,55 @@ def test_basic(
     assert cs.main(tmp_path) == 0
 
 
+def test_write_changes_keeps_original_if_replace_fails(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """An interrupted --write-changes must not empty the original file."""
+    fname = tmp_path / "a.txt"
+    original = "this file has an abandonned word\n"
+    fname.write_text(original)
+
+    def fail_replace(src: str, dst: str) -> None:
+        raise InterruptedError
+
+    monkeypatch.setattr(os, "replace", fail_replace)
+    with pytest.raises(InterruptedError):
+        cs.main("-q", "16", "-w", fname)
+    assert fname.read_text() == original
+    assert list(tmp_path.glob(".codespell-*.tmp")) == []
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="POSIX permission bits")
+def test_write_changes_preserves_file_mode(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """Atomic --write-changes must not reset the original file mode."""
+    fname = tmp_path / "a.txt"
+    fname.write_text("this file has an abandonned word\n")
+    fname.chmod(0o640)
+    assert cs.main("-q", "16", "-w", fname) == 0
+    assert fname.read_text() == "this file has an abandoned word\n"
+    assert stat.S_IMODE(fname.stat().st_mode) == 0o640
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="symlinks need privileges")
+def test_write_changes_follows_symlink(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """Atomic --write-changes must update a symlink's target, not the link."""
+    target = tmp_path / "real.txt"
+    target.write_text("this file has an abandonned word\n")
+    link = tmp_path / "link.txt"
+    link.symlink_to(target.name)
+    assert cs.main("-q", "16", "-w", link) == 0
+    assert link.is_symlink()
+    assert target.read_text() == "this file has an abandoned word\n"
+
+
 def test_write_changes_lists_changes(
     tmp_path: Path,
     capsys: pytest.CaptureFixture[str],
@@ -199,6 +264,14 @@ def test_write_changes_lists_changes(
 
     corrected = fname.read_text()
     assert corrected == "This is abandoned\nAnd this is occurred\nAlso the typo\n"
+
+    # --exit-non-zero-on-fix fails only when changes were written
+    fname.write_text("abandonned\n")
+    assert cs_.main("-w", str(fname)) == EX_OK
+    fname.write_text("abandonned\n")
+    assert cs_.main("-w", "--exit-non-zero-on-fix", str(fname)) == EX_DATAERR
+    assert fname.read_text() == "abandoned\n"
+    assert cs_.main("-w", "--exit-non-zero-on-fix", str(fname)) == EX_OK
 
 
 def test_default_word_parsing(
@@ -1461,6 +1534,26 @@ def test_quiet_level_32(
     assert "Used config files:" in stdout
     assert "setup.cfg" in stdout
 
+    # Names are the same as the numbers, on the command line and in a
+    # config file (GH-2526).
+    result = cs.main(str(d), *args, "--quiet-level=config-files", std=True)
+    assert isinstance(result, tuple)
+    code, stdout, _ = result
+    assert code == 0
+    assert "Used config files:" not in stdout
+    result = cs.main(str(d), *args, "--quiet-level=encoding,binary-file", std=True)
+    assert isinstance(result, tuple)
+    code, stdout, _ = result
+    assert code == 0
+    assert "Used config files:" in stdout
+    with open(conf, "a", encoding="utf-8") as f:
+        f.write("quiet-level = config-files\n")
+    result = cs.main(str(d), *args, std=True)
+    assert isinstance(result, tuple)
+    code, stdout, _ = result
+    assert code == 0
+    assert "Used config files:" not in stdout
+
 
 def test_ill_formed_ini_config_file(
     tmp_path: Path,
@@ -1596,6 +1689,46 @@ def test_config_toml_codespell_array(
     code, _, stderr = result
     assert code == EX_CONFIG
     assert "[tool.codespell] must be a table" in stderr
+
+
+def test_warn_both_pyproject_and_codespellrc(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    if sys.version_info < (3, 11):
+        pytest.importorskip("tomli")
+    (tmp_path / "pyproject.toml").write_text("[tool.codespell]\nquiet-level = 2\n")
+    (tmp_path / ".codespellrc").write_text("[codespell]\nquiet-level = 2\n")
+    (tmp_path / "ok.txt").write_text("ok\n")
+
+    warning = (
+        "WARNING: both pyproject.toml and .codespellrc contain "
+        "codespell settings; .codespellrc takes precedence"
+    )
+    cwd = Path.cwd()
+    try:
+        os.chdir(tmp_path)
+        result = cs.main(std=True)
+    finally:
+        os.chdir(cwd)
+    assert isinstance(result, tuple)
+    code, stdout, stderr = result
+    assert code == 0
+    assert warning in stderr
+    assert "Used config files:" in stdout
+    assert "pyproject.toml" in stdout
+    assert ".codespellrc" in stdout
+
+    try:
+        os.chdir(tmp_path)
+        result = cs.main("--quiet-level=32", std=True)
+    finally:
+        os.chdir(cwd)
+    assert isinstance(result, tuple)
+    code, stdout, stderr = result
+    assert code == 0
+    assert warning not in stderr
+    assert "Used config files:" not in stdout
 
 
 @contextlib.contextmanager
@@ -1887,16 +2020,43 @@ def test_interactive_level_2_no_prompt_for_single_fix(
     assert f.read_text() == "abandoned\n"
 
 
+@pytest.mark.parametrize("level", ["3", "ask,choose"])
 def test_interactive_level_3_rejection_keeps_yn_prompt(
     tmp_path: Path,
+    level: str,
 ) -> None:
     """A rejected word must stay a Y/n question, not degrade to an option list."""
     f1 = tmp_path / "f1.txt"
     f2 = tmp_path / "f2.txt"
     f1.write_text("abandonned\n")
     f2.write_text("abandonned\n")
-    proc = run_codespell_interactive(("-w", "-i", "3", f1, f2), answers="n\nn\n")
+    proc = run_codespell_interactive(("-w", "-i", level, f1, f2), answers="n\nn\n")
     assert proc.stdout.count(PROMPT) == 2
     assert "Choose an option" not in proc.stdout
     assert f1.read_text() == "abandonned\n"
     assert f2.read_text() == "abandonned\n"
+
+
+@pytest.mark.parametrize(
+    ("option", "value", "choices"),
+    [
+        ("-i", "4", "0-3"),
+        ("-i", "ask,confirm", "ask, choose"),
+        ("-q", "64", "0-63"),
+        ("-q", "binary", "encoding, binary-file"),
+    ],
+)
+def test_bitmask_option_invalid_value(
+    tmp_path: Path,
+    option: str,
+    value: str,
+    choices: str,
+) -> None:
+    """A number out of range or an unknown name is rejected (GH-2526)."""
+    f = tmp_path / "f.txt"
+    f.write_text("abandonned\n")
+    proc = run_codespell_interactive((option, value, f), answers="")
+    assert proc.returncode == 2
+    assert "invalid choice" in proc.stderr
+    assert choices in proc.stderr
+    assert f.read_text() == "abandonned\n"

@@ -1722,6 +1722,8 @@ activitis->activities
 activitites->activities
 activitiy->activity
 activits->activists, activities,
+activitys->activity, activities,
+activiy->activity
 activizion->activision
 activley->actively
 activly->actively
@@ -7229,6 +7231,8 @@ asserttively->assertively
 assesmenet->assessment
 assesment->assessment
 assesments->assessments
+assessement->assessment
+assessements->assessments
 assessin->assassin, assessing, assess in,
 assessmant->assessment
 assessmants->assessments
@@ -10285,6 +10289,7 @@ brockend->broken
 brockened->broken
 brocolee->broccoli
 brocoli->broccoli
+brodacast->broadcast
 brodcast->broadcast
 broge->brogue
 broges->brogues
@@ -13180,6 +13185,8 @@ classifiies->classifies
 classifiy->classify
 classifiying->classifying
 classifyin->classifying, classify in,
+classoom->classroom
+classooms->classrooms
 classrom->classroom
 classroms->classrooms
 classs->class, classes,
@@ -14825,6 +14832,7 @@ complelte->complete
 complelx->complex
 complementt->complement
 compleness->completeness
+complere->complete, compère,
 complession->compression
 complet->complete
 completd->complete, completed,
@@ -15197,6 +15205,7 @@ conchances->consciences
 conchus->conscious
 conchusally->consciously
 conchusly->consciously
+concice->concise
 concicely->concisely
 concider->consider
 conciderable->considerable
@@ -16233,6 +16242,8 @@ consiousness->consciousness
 consire->conspire, consider,
 consired->conspired, considered,
 consisant->consistent
+consise->concise
+consisely->concisely
 consisent->consistent
 consisently->consistently
 consisntency->consistency
@@ -16299,6 +16310,8 @@ consolodate->consolidate
 consolodated->consolidated
 consonent->consonant
 consonents->consonants
+consontant->consonant, consentant,
+consontants->consonants, consentants,
 consorcium->consortium
 conspiracys->conspiracies
 conspiriator->conspirator
@@ -18036,6 +18049,7 @@ countinuing->continuing
 countinuous->continuous
 countinuously->continuously
 countires->countries, counties,
+countiung->counting, continuing, accounting,
 countour->contour, counter,
 countours->contours, counters,
 countr->counter, contour, country, county,
@@ -19026,6 +19040,8 @@ daugthers->daughters
 daybue->debut
 dbeian->Debian
 DCHP->DHCP
+dcitionaries->dictionaries
+dcitionary->dictionary
 dcok->dock
 dcoked->docked
 dcoker->docker
@@ -19842,6 +19858,10 @@ degenrating->degenerating
 degenration->degeneration
 degerate->degenerate
 degeree->degree
+degltich->deglitch
+degltiched->deglitched
+degltiches->deglitches
+degltiching->deglitching
 degnerate->degenerate
 degnerated->degenerated
 degnerates->degenerates
@@ -21079,6 +21099,8 @@ destribution->distribution
 destributions->distributions
 destributor->distributor
 destributors->distributors
+destrict->district, destruct,
+destricts->districts, destructs,
 destroi->destroy
 destroied->destroyed
 destroing->destroying
@@ -22415,6 +22437,8 @@ disctinctive->distinctive
 disctinguish->distinguish
 disctionaries->dictionaries
 disctionary->dictionary
+disctrict->district
+disctricts->districts
 discuassed->discussed
 discused->discussed
 discusion->discussion
@@ -23782,7 +23806,7 @@ dyanamics->dynamics
 dyanmic->dynamic
 dyanmically->dynamically
 dyanmics->dynamics
-dyas->dryas
+dyas->days
 dyein->dyeing, dye in, dynein,
 dyin->dying
 dymamic->dynamic
@@ -24787,6 +24811,7 @@ enebled->enabled
 enebles->enables
 enebling->enabling
 ened->need
+eneergy->energy
 enegeries->energies
 enegery->energy
 enehanced->enhanced
@@ -25224,6 +25249,7 @@ epigramic->epigrammatic
 epilgoue->epilogue
 episdoe->episode
 episdoes->episodes
+episilon->epsilon
 epitamy->epitome
 eplicit->explicit, elicit,
 eplicitly->explicitly
@@ -28308,6 +28334,7 @@ fielesystems->filesystems
 fielname->filename
 fielneame->filename
 fiels->feels, fields, files, phials,
+fielsd->fields, field, feels, files,
 fiercly->fiercely
 fiew->few, flew,
 fifht->fifth, fight,
@@ -29389,6 +29416,8 @@ froozen->frozen
 frop->drop
 fropm->from
 frops->drops
+frorm->from, form,
+frorms->forms
 frowarded->forwarded
 frowarding->forwarding
 frowards->forwards
@@ -29404,6 +29433,8 @@ frquently->frequently
 frrom->from
 frustrum->frustum
 frustrums->frustums, frusta,
+fruther->further
+fruthermore->furthermore
 fschk->fsck
 FTBS->FTBFS
 fter->after
@@ -30247,6 +30278,9 @@ globlaly->globally
 glorfied->glorified
 glpyh->glyph
 glpyhs->glyphs
+gltich->glitch
+gltiches->glitches
+gltiching->glitching
 glyh->glyph
 glyhs->glyphs
 glyped->glyphed
@@ -30412,6 +30446,8 @@ greatful->grateful
 greatfull->grateful, gratefully,
 greatfully->gratefully
 greather->greater
+greenwhich->greenwich, green which,
+greenwitch->greenwich, green witch,
 greif->grief
 grephic->graphic
 grestest->greatest
@@ -32596,6 +32632,7 @@ incompete->incomplete
 incomping->incoming
 incompleate->incomplete
 incompleete->incomplete
+incomplere->incomplete
 incompletd->incomplete
 incomptable->incompatible
 incomptetent->incompetent
@@ -32908,6 +32945,7 @@ indefinitiley->indefinitely
 indefinitively->indefinitely
 indefinitly->indefinitely
 indefintly->indefinitely
+indegrity->integrity
 indempotent->idempotent
 indendation->indentation
 indended->intended, indented,
@@ -33210,7 +33248,6 @@ inferfaced->interfaced
 inferfaces->interfaces
 inferfacing->interfacing
 infering->inferring
-inferrable->inferable
 inferrence->inference
 inferrin->inferring
 infex->index
@@ -35361,6 +35398,7 @@ intitiators->initiators
 intity->entity
 intoduction->introduction
 intoloerance->intolerance
+intop->into, in top,
 intorduce->introduce
 intorduced->introduced
 intorduces->introduces
@@ -36693,6 +36731,8 @@ lern->learn, lean,
 lerned->learned, learnt, leaned,
 lerning->learning, leaning,
 lesda->leads
+lession->lesson, lesion,
+lessions->lessons, lesions,
 lessson->lesson
 lesssons->lessons
 lesstiff->LessTif
@@ -38472,6 +38512,12 @@ migations->migrations, mitigations,
 mige->midge
 miges->midges
 migh->might
+migitate->mitigate
+migitated->mitigated
+migitates->mitigates
+migitating->mitigating
+migitation->mitigation
+migitations->mitigations
 migrateable->migratable
 migratin->migrating, migration,
 migt->might, midget,
@@ -38902,6 +38948,8 @@ miticates->mitigates
 miticating->mitigating
 miticator->mitigator
 mitigatin->mitigating, mitigation,
+mitigitaion->mitigation
+mitigitaions->mitigations
 mittigate->mitigate
 miximum->maximum
 mixted->mixed
@@ -40715,6 +40763,14 @@ nomralizes->normalizes
 nomralizing->normalizing
 nomrally->normally
 nomrals->normals
+nomrla->normal
+nomrlaization->normalization
+nomrlaize->normalize
+nomrlaized->normalized
+nomrlaizes->normalizes
+nomrlaizing->normalizing
+nomrlaly->normally
+nomrlas->normals
 non-acii->non-ASCII
 non-acsii->non-ASCII
 non-alphanumunder->non-alphanumeric
@@ -42704,6 +42760,7 @@ orthoganalize->orthogonalize
 orthognal->orthogonal
 orthogonalizaion->orthogonalization
 orthogonnal->orthogonal
+orthogrpahic->orthographic
 orthongonalise->orthogonalise
 orthongonalised->orthogonalised
 orthongonalises->orthogonalises
@@ -48530,6 +48587,7 @@ reanamed->renamed
 reanames->renames
 reanaming->renaming
 reander->render
+reanders->renders
 reanme->rename
 reanmed->renamed
 reanmes->renames
@@ -48565,6 +48623,10 @@ rearched->searched, researched, reached,
 rearches->searches, researches, reaches,
 rearching->searching, researching, reaching,
 rearely->rarely
+rearrage->rearrange
+rearraged->rearranged
+rearrages->rearranges
+rearraging->rearranging
 rearranable->rearrangeable
 rearrane->rearrange
 rearraned->rearranged
@@ -51065,7 +51127,6 @@ requed->requeued
 requencies->frequencies
 requency->frequency
 requenst->request, requests,
-requeried->required
 requeriment->requirement
 requeriments->requirements
 reques->request
@@ -52305,6 +52366,7 @@ rotats->rotates, rotate,
 rouding->rounding
 roughtly->roughly
 rougly->roughly
+rouhgly->roughly
 rouine->routine
 rouines->routines
 round-robbin->round-robin
@@ -52343,6 +52405,9 @@ rovider->provider
 roviders->providers
 rovides->provides
 roviding->providing
+roward->reward, coward, toward, reword,
+rowards->rewards, cowards, towards, rewords,
+rpesent->present, represent,
 rplace->replace
 rqeuest->request, quest,
 rqeuested->requested
@@ -52803,6 +52868,8 @@ scematic->schematic
 scematics->schematics
 sceme->scheme, scene,
 scemes->schemes, scenes,
+scenaario->scenario
+scenaarios->scenarios
 scenaireo->scenario
 scenaireos->scenarios
 scenarion->scenario
@@ -52831,6 +52898,7 @@ schduleing->scheduling
 schduler->scheduler
 schdules->schedules
 schduling->scheduling
+scheam->schema
 schedual->schedule
 scheduald->scheduled
 scheduale->schedule
@@ -52868,6 +52936,8 @@ scholarstic->scholastic, scholarly,
 scholdn't->shouldn't
 schoole->schools, schooled,
 schoolin->schooling, school in,
+schoool->school
+schoools->schools
 schould->should
 schow->show, chow,
 schowing->showing, chowing,
@@ -53365,6 +53435,8 @@ selecgting->selecting
 selecing->selecting
 selecion->selection
 selecions->selections
+seleciton->selection
+selecitons->selections
 selecor->selector
 selecors->selectors
 selecrt->select
@@ -54286,6 +54358,7 @@ shouw->show
 shouws->shows
 showfer->chauffeur, shower,
 showin->showing, show in, shown,
+showrt->short
 showvinism->chauvinism
 shoyld->should
 shpae->shape
@@ -59863,6 +59936,8 @@ todya->today
 toein->toeing, toe in, toxin,
 toekn->token
 toekns->tokens
+toelrance->tolerance
+toelrances->tolerances
 toether->together, tether,
 togather->together, to gather,
 togehter->together
@@ -60309,6 +60384,7 @@ transfering->transferring
 transferrable->transferable
 transferrd->transferred
 transferrin->transferring
+transferrred->transferred
 transfert->transfer, transferred,
 transfmrom->transform
 transfmromation->transformation
@@ -61022,6 +61098,7 @@ tryin->trying, try in,
 tryinng->trying
 trys->tries
 tryying->trying
+tsks->tasks
 ttempt->attempt, tempt,
 ttempted->attempted, tempted,
 ttempting->attempting, tempting,
@@ -63263,6 +63340,7 @@ vectore->vector
 vectores->vectors
 vectorin->vectoring, vector in,
 vectorss->vectors
+vectro->vector
 vectror->vector
 vectrors->vectors
 vecvtor->vector
@@ -64527,6 +64605,7 @@ withtin->within
 withtout->without
 withun->within
 withuout->without
+withut->without
 witin->within
 witk->with
 witll->will

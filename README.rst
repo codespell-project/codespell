@@ -59,6 +59,12 @@ The ``-w`` flag will actually implement the changes recommended by codespell. Ru
 
 .. code-block:: sh
 
+    codespell -w --exit-non-zero-on-fix
+
+By default, ``-w`` exits with status 0 when every misspelling it finds was fixed. The ``--exit-non-zero-on-fix`` flag makes codespell exit with a non-zero status whenever it writes changes, which is useful in CI so that a run that modified files is reported as a failure.
+
+.. code-block:: sh
+
     codespell -I FILE, --ignore-words=FILE
 
 The ``-I`` flag can be used for a list of certain words to allow that are in the codespell dictionaries. The format of the file is one word per line. Invoke using: ``codespell -I path/to/file.txt`` to execute codespell referencing said list of allowed words. See `Ignoring Words`_ for more details.
@@ -100,6 +106,13 @@ Display them without terminal colors and with a quiet level of 3.
     codespell -i 3 -w
 
 Run interactive mode level 3 and write changes to file.
+
+.. code-block:: sh
+
+    codespell -i ask,choose -q encoding,binary-file
+
+The ``-i`` and ``-q`` bitmasks can also be given as comma-separated names;
+this is the same as ``-i 3 -q 3``. See ``codespell --help`` for the names.
 
 We ship a collection of dictionaries that are an improved version of the one available
 `on Wikipedia <https://en.wikipedia.org/wiki/Wikipedia:Lists_of_common_misspellings/For_machines>`_
@@ -240,7 +253,9 @@ If several config files are present, they are read in the following order:
 
 If a codespell configuration is supplied in several of these files,
 the configuration from the most recently read file overwrites previously
-specified configurations. Any options specified in the command line will
+specified configurations. A warning is printed when both ``pyproject.toml``
+and ``.codespellrc`` contain codespell settings, since only the latter is
+used. Any options specified in the command line will
 *override* options from the config files.
 
 Values in a config file entry cannot start with a ``-`` character, so if
@@ -277,7 +292,7 @@ codespell also works with `pre-commit <https://pre-commit.com/>`_, using
 .. code-block:: yaml
 
   - repo: https://github.com/codespell-project/codespell
-    rev: v2.4.1
+    rev: v2.4.3
     hooks:
     - id: codespell
 
@@ -286,7 +301,7 @@ If one configures codespell using the `pyproject.toml` file instead use:
 .. code-block:: yaml
 
   - repo: https://github.com/codespell-project/codespell
-    rev: v2.4.1
+    rev: v2.4.3
     hooks:
     - id: codespell
       additional_dependencies:
@@ -329,11 +344,11 @@ applied directly, but should instead be manually inspected. E.g.:
 Development setup
 -----------------
 
-As suggested in the `Python Packaging User Guide`_, ensure ``pip``, ``setuptools``, and ``wheel`` are up to date before installing from source. Specifically you will need recent versions of ``setuptools`` and ``setuptools_scm``:
+As suggested in the `Python Packaging User Guide`_, ensure ``pip`` and ``wheel`` are up to date before installing from source:
 
 .. code-block:: sh
 
-    pip install --upgrade pip setuptools setuptools_scm wheel
+    pip install --upgrade pip wheel
 
 You can install required dependencies for development by running the following within a checkout of the codespell source:
 
