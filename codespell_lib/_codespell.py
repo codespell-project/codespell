@@ -299,23 +299,24 @@ class FileOpener:
                     break
         self.encdetector.close()
         encoding = self.encdetector.result["encoding"]
-
         try:
-            f = open(filename, encoding=encoding, newline="")
+            with open(filename, encoding=encoding or "", newline="") as f:
+                return self.get_lines(f), f.encoding
         except UnicodeDecodeError:
-            print(f"ERROR: Could not detect encoding: {filename}", file=sys.stderr)
-            raise
+            if not self.quiet_level & QuietLevels.ENCODING:
+                print(
+                    f'WARNING: Cannot decode file using encoding "{encoding}": '
+                    f"{filename}",
+                    file=sys.stderr,
+                )
         except LookupError:
-            print(
-                f"ERROR: Don't know how to handle encoding {encoding}: {filename}",
-                file=sys.stderr,
-            )
-            raise
-        else:
-            lines = self.get_lines(f)
-            f.close()
-
-        return lines, f.encoding
+            if not self.quiet_level & QuietLevels.ENCODING:
+                print(
+                    f"WARNING: Don't know how to handle encoding {encoding}: "
+                    f"{filename}",
+                    file=sys.stderr,
+                )
+        return self.open_with_internal(filename)
 
     def open_with_internal(
         self, filename: str
