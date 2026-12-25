@@ -810,6 +810,17 @@ def test_check_filename(
     # Normal file with binary contents
     fname.write_bytes(b"\x00\x00naiive\x00\x00")
     assert cs.main("-f", tmp_path) == 1
+    # Underscores separate words in filenames
+    fname.rename(tmp_path / "my_abandonned_file.txt")
+    result = cs.main("-f", tmp_path, std=True)
+    assert isinstance(result, tuple)
+    code, stdout, _ = result
+    assert code == 1
+    assert "abandonned ==> abandoned" in stdout
+    assert cs.main("-f", "-L", "abandonned", tmp_path) == 0
+    assert cs.main("-f", "-L", "my_abandonned_file", tmp_path) == 0
+    # A custom --regex decides what a word is
+    assert cs.main("-f", "-r", r"\w+", tmp_path) == 0
 
 
 @pytest.mark.skipif(
