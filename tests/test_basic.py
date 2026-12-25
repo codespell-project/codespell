@@ -1703,6 +1703,39 @@ def test_warn_both_pyproject_and_codespellrc(
     assert warning not in stderr
     assert "Used config files:" not in stdout
 
+    # Without quiet-level in the files, default quiet-level=34 suppresses the
+    # warning and list; -q binary-file shows them in load order while keeping
+    # non-overlapping settings from pyproject.toml active.
+    (tmp_path / "pyproject.toml").write_text(
+        '[tool.codespell]\nignore-words-list = "abandonned"\nskip = "a.txt"\n'
+    )
+    (tmp_path / ".codespellrc").write_text("[codespell]\nskip = b.txt\n")
+    (tmp_path / "a.txt").write_text("abandonned\n")
+    (tmp_path / "b.txt").write_text("teh\n")
+
+    try:
+        os.chdir(tmp_path)
+        result = cs.main(std=True)
+    finally:
+        os.chdir(cwd)
+    assert isinstance(result, tuple)
+    code, stdout, stderr = result
+    assert code == 0
+    assert warning not in stderr
+    assert "Used config files:" not in stdout
+
+    try:
+        os.chdir(tmp_path)
+        result = cs.main("-q", "binary-file", std=True)
+    finally:
+        os.chdir(cwd)
+    assert isinstance(result, tuple)
+    code, stdout, stderr = result
+    assert code == 0
+    assert warning in stderr
+    assert "Used config files:" in stdout
+    assert stdout.index("pyproject.toml") < stdout.index(".codespellrc")
+
 
 @contextlib.contextmanager
 def FakeStdin(text: str) -> Generator[None, None, None]:
