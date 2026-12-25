@@ -252,11 +252,13 @@ If several config files are present, they are read in the following order:
 #. any additional file supplied via ``--config``
 
 If a codespell configuration is supplied in several of these files,
-the configuration from the most recently read file overwrites previously
-specified configurations. A warning is printed when both ``pyproject.toml``
-and ``.codespellrc`` contain codespell settings, since only the latter is
-used. Any options specified in the command line will
-*override* options from the config files.
+options from later files override matching options from earlier ones, and
+any options specified on the command line *override* options from the
+config files. Because the default ``--quiet-level`` (``34``, i.e.
+``binary-file,config-files``) suppresses config-file output, pass ``-q 2``
+(or ``-q 0``) to print which configuration files are read and show a
+warning when both ``pyproject.toml`` and ``.codespellrc`` contain
+codespell settings.
 
 Values in a config file entry cannot start with a ``-`` character, so if
 you need to do this, structure your entries like this:
