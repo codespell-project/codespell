@@ -1245,6 +1245,7 @@ def parse_file(
     colors: TermColors,
     summary: Optional[Summary],
     misspellings: dict[str, Misspelling],
+    ignore_words: set[str],
     ignore_words_cased: set[str],
     exclude_lines: set[str],
     file_opener: FileOpener,
@@ -1265,7 +1266,20 @@ def parse_file(
         fragments = file_opener.get_lines(f)
     else:
         if options.check_filenames:
+            words = []
             for word in extract_words(filename, word_regex, ignore_word_regex):
+                # "_" separates words in filenames, unless the whole word is
+                # known or the user defined what a word is with --regex.
+                if (
+                    options.regex
+                    or word.lower() in ignore_words
+                    or word in ignore_words_cased
+                    or word.lower() in misspellings
+                ):
+                    words.append(word)
+                else:
+                    words.extend(word.split("_"))
+            for word in words:
                 if word in ignore_words_cased:
                     continue
                 lword = word.lower()
@@ -1671,6 +1685,7 @@ def main(*args: str) -> int:
                         colors,
                         summary,
                         misspellings,
+                        ignore_words,
                         ignore_words_cased,
                         exclude_lines,
                         file_opener,
@@ -1698,6 +1713,7 @@ def main(*args: str) -> int:
                 colors,
                 summary,
                 misspellings,
+                ignore_words,
                 ignore_words_cased,
                 exclude_lines,
                 file_opener,
