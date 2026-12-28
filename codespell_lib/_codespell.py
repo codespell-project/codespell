@@ -658,7 +658,7 @@ def parse_options(
         "As usual with bitmasks, these levels can be "
         "combined; e.g. use 3 or encoding,binary-file for levels 1+2, 7 for "
         "1+2+4, 23 for 1+2+4+16, etc. "
-        "The default mask is %(default)s.",
+        "The default mask is %(default)s (binary-file,config-files).",
         metavar="LEVEL",
     )
 
