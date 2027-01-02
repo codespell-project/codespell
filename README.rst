@@ -244,6 +244,15 @@ The above INI and TOML files are equivalent to running:
 
     codespell --skip "*.po,*.ts,./src/3rdParty,./src/Test" --count --quiet-level 3
 
+Options that take no value, such as ``--count`` and ``--check-hidden``, are
+either on or off:
+
+* In an INI file, leave the value empty to turn the option on
+  (``check-hidden =``), or leave out the line to keep it off. Do not write
+  ``True`` or ``False``: ``count = False`` turns ``--count`` *on*, and two or
+  more options set this way fail with ``error: unrecognized arguments``.
+* In a TOML file, use ``true`` or ``false``, without quotes.
+
 If several config files are present, they are read in the following order:
 
 #. ``pyproject.toml`` (only if the ``tomli`` library is available for Python < 3.11)
